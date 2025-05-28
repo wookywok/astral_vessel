@@ -2463,6 +2463,29 @@ function PSTAVessel:initModCompat()
 
     end
 
+    -- Joseph
+    if JosephMod then
+
+                -- Items
+        local function PSTAVessel_addJosephItem(josephItemName, types, extraCost)
+            local tmpItem = Isaac.GetItemIdByName(josephItemName)
+            if tmpItem == -1 then
+                print("[Astral Vessel] Warning: No Foks' Booster Pack item '" .. josephItemName .. "' found (mod compat).")
+                return
+            end
+            PSTAVessel:addConstellationItem(tmpItem, types, extraCost or 0, "Joseph")
+        end
+        PSTAVessel_addJosephItem("Lil Slot Machine", {PSTAVConstellationType.MERCANTILE})
+        PSTAVessel_addJosephItem("Lil Fortune Teller", {PSTAVConstellationType.MERCANTILE, PSTAVConstellationType.COSMIC, PSTAVConstellationType.OCCULT})
+        PSTAVessel_addJosephItem("Lil Blood Bank", {PSTAVConstellationType.MERCANTILE, PSTAVConstellationType.MUTAGENIC})
+        PSTAVessel_addJosephItem("Poker Mat", {PSTAVConstellationType.MERCANTILE})
+        PSTAVessel_addJosephItem("Soul of Envy", {PSTAVConstellationType.DEMONIC})
+        PSTAVessel_addJosephItem("Ace of Hearts", {PSTAVConstellationType.MERCANTILE})
+
+        PSTAVessel_addJosephItem("Shredder", {PSTAVConstellationType.MUNDANE})
+
+    end
+
     PSTAVessel:sortConstellationItems()
     PSTAVessel:updateAccessoryMap()
     modCompatInit = true
