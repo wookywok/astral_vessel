@@ -967,6 +967,8 @@ function PSTAVessel:initModCompat()
         PSTAVessel_addEclItem("Mushroom Soup", {PSTAVConstellationType.MUNDANE})
         PSTAVessel_addEclItem("Angry Meal", {PSTAVConstellationType.DEMONIC, PSTAVConstellationType.MUNDANE})
         PSTAVessel_addEclItem("Little Diablo", {PSTAVConstellationType.DEMONIC, PSTAVConstellationType.MUNDANE, PSTAVConstellationType.ELEMENTAL})
+		PSTAVessel_addEclItem("Death's Pocketwatch", {PSTAVConstellationType.OCCULT})
+		PSTAVessel_addEclItem("Angel Core", {PSTAVConstellationType.DIVINE})
 
         PSTAVessel_addEclItem("Red Mirror", {PSTAVConstellationType.OCCULT, PSTAVConstellationType.COSMIC})
         PSTAVessel_addEclItem("Black Knight", {PSTAVConstellationType.MUNDANE})
