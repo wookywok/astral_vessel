@@ -571,6 +571,8 @@ function PSTAVessel:initModCompat()
         PSTAVessel_addRevItem("Sister Shion", {PSTAVConstellationType.MERCANTILE, PSTAVConstellationType.OCCULT})
         PSTAVessel_addRevItem("Hannya Mask", {PSTAVConstellationType.DEMONIC})
         PSTAVessel_addRevItem("Frost Orb", {PSTAVConstellationType.ELEMENTAL})
+        PSTAVessel_addRevItem("Megrez", {PSTAVConstellationType.OCCULT})
+        PSTAVessel_addRevItem("Alioth", {PSTAVConstellationType.OCCULT})
 
         PSTAVessel_addRevItem("Impulse to Destroy", {PSTAVConstellationType.DEMONIC})
         PSTAVessel_addRevItem("Blood Gem", {PSTAVConstellationType.DEMONIC})
@@ -2462,11 +2464,38 @@ function PSTAVessel:initModCompat()
         PSTAVessel_addFoksItem("Toy Shovel", {PSTAVConstellationType.MUNDANE})
         PSTAVessel_addFoksItem("Box Cutter", {PSTAVConstellationType.MUNDANE})
     end
+	
+		-- Restored Edith
+	if EdithRestored then
+		-- items
+		local function PSTAVessel_addRedithItem(redithItemName, types, extraCost)
+			local tmpItem = Isaac.GetItemIdByName(redithItemName)
+			if tmpItem == -1 then
+				print("[Astral Vessel] Warning: No Restored Edith item '" .. redithItemName .. "' found (mod compat).")
+				return
+			end
+			PSTAVessel:addConstellationItem(tmpItem, types, extraCost or 0, "Restored Edith")
+		end
+		PSTAVessel_addRedithItem("Lithium Salts", {PSTAVConstellationType.MUNDANE, PSTAVConstellationType.MUTAGENIC})
+		PSTAVessel_addRedithItem("​Sodom", {PSTAVConstellationType.DEMONIC, PSTAVConstellationType.ELEMENTAL})
+		PSTAVessel_addRedithItem("Blasting Boots", {PSTAVConstellationType.ELEMENTAL})
+		PSTAVessel_addRedithItem("​Thunder Bombs", {PSTAVConstellationType.ELEMENTAL})
+		PSTAVessel_addRedithItem("​Salty Baby", {PSTAVConstellationType.ELEMENTAL})
+		PSTAVessel_addRedithItem("​Salt Pawns", {PSTAVConstellationType.ELEMENTAL})
+		PSTAVessel_addRedithItem("​Red Hood", {PSTAVConstellationType.OCCULT})
+		PSTAVessel_addRedithItem("Shrapnel Bombs", {PSTAVConstellationType.ELEMENTAL})
+		PSTAVessel_addRedithItem("​Peppermint", {PSTAVConstellationType.ELEMENTAL})
+		
+		PSTAVessel_addRedithItem("​Salt Shaker", {PSTAVConstellationType.ELEMENTAL, PSTAVConstellationType.OCCULT})
+		PSTAVessel_addRedithItem("Gorgon Mask", {PSTAVConstellationType.OCCULT})
+	end
 
     PSTAVessel:sortConstellationItems()
     PSTAVessel:updateAccessoryMap()
     modCompatInit = true
 end
+
+
 
 -- Birthcake mod compat - check if player has Birthcake
 ---@param player EntityPlayer
